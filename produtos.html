@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produtos — Saint Clair</title>
+  <meta name="description" content="Catálogo Saint Clair: camisetas, camisas, malhas e calçados importados.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="img/brand/monograma-navy.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="bar">Peças importadas · Atendimento pelo WhatsApp</div>
+
+<header class="header" id="header">
+  <button class="header__menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <nav class="header__left" id="menu" aria-label="Principal">
+    <a href="produtos.html" aria-current="page">Produtos</a>
+    <a href="index.html#colecoes">Coleções</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="atendimento.html">Atendimento</a>
+  </nav>
+  <a href="index.html" class="header__logo" aria-label="Saint Clair — início">
+    <img src="img/brand/wordmark-navy.png" alt="Saint Clair" width="666" height="80">
+  </a>
+  <nav class="header__right" aria-label="Contato">
+    <a href="#" data-whats>WhatsApp</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="page-head">
+    <p class="kicker" data-catalogo-kicker>Loja</p>
+    <h1 data-catalogo-titulo>Todos os produtos</h1>
+  </div>
+
+  <section class="catalog">
+    <div class="toolbar">
+      <div class="chips" data-filtro-categoria role="group" aria-label="Categoria"></div>
+      <div class="selects">
+        <select class="select" data-filtro-marca aria-label="Marca"></select>
+        <select class="select" data-filtro-cor aria-label="Cor"></select>
+        <select class="select" data-filtro-colecao aria-label="Coleção"></select>
+        <select class="select" data-filtro-ordem aria-label="Ordenar">
+          <option value="">Novidades</option>
+          <option value="az">Nome A–Z</option>
+          <option value="marca">Marca</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="catalog__total" data-catalogo-total aria-live="polite"></p>
+    <div class="shop__grid" data-catalogo></div>
+
+    <div class="empty" data-catalogo-vazio hidden>
+      <p>Nenhuma peça com esses filtros no momento.<br>Fale com a gente — podemos encomendar.</p>
+      <button type="button" class="btn btn--line" data-limpar>Limpar filtros</button>
+    </div>
+
+    <noscript>
+      <p class="empty">Ative o JavaScript para ver o catálogo, ou fale com a gente pelo WhatsApp.</p>
+    </noscript>
+  </section>
+
+  <section class="store">
+    <img class="store__mark" src="img/brand/monograma-navy.png" alt="" width="420" height="335">
+    <p class="store__text">Procurando algo específico?<br>Encomendamos para você.</p>
+    <div class="store__actions">
+      <a href="#" class="btn" data-whats="uma encomenda">Fazer uma encomenda</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <img src="img/brand/wordmark-ivory.png" alt="Saint Clair" width="666" height="80" loading="lazy">
+  <p class="footer__tagline">Atemporal por essência</p>
+  <nav aria-label="Rodapé">
+    <a href="produtos.html">Produtos</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="atendimento.html">Atendimento</a>
+    <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+  <p>© <span id="year">2026</span> Saint Clair</p>
+</footer>
+
+<a href="#" class="float-whats" data-whats aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
+</a>
+
+<script src="js/produtos.js"></script>
+<script src="js/main.js"></script>
+<script src="js/musica.js"></script>
+</body>
+</html>
