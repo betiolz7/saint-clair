@@ -1,5 +1,5 @@
 // EDITAR: número do WhatsApp da loja (DDI + DDD + número, só dígitos)
-const WHATSAPP = '5500000000000';
+const WHATSAPP = '5516997516125';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
