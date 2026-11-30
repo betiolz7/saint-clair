@@ -42,7 +42,59 @@ function bindWhats(root = document) {
 }
 
 // ---------- Fade suave nas fotos ----------
+// ---------- Fotos em fundo branco ----------
+// Fotos de produto com fundo branco (packshot) aparecem inteiras, centralizadas
+// e com respiro na moldura branca. Fotos com cenário continuam preenchendo o card.
+// A detecção é automática: olha a borda da foto e vê se ela é quase toda branca.
+const FOTOS_PRODUTO = '.product__img img, .gallery__slide img, .thumb img';
+const cachePackshot = new Map();
+
+// Devolve a cor do fundo (ex.: 'rgb(240,240,240)') se for foto de estúdio, ou '' se não for.
+// O fundo pode ser branco ou cinza bem claro; a moldura assume a mesma cor da foto.
+function ehPackshot(img) {
+  if (cachePackshot.has(img.src)) return cachePackshot.get(img.src);
+  let res = '';
+  try {
+    const n = 32;
+    const c = document.createElement('canvas');
+    c.width = c.height = n;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, n, n);
+    const px = ctx.getImageData(0, 0, n, n).data;
+    let total = 0, claros = 0, soma = [0, 0, 0];
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        // só as bordas de cima e dos lados (embaixo costuma ter a sombra da peça)
+        if ((x > 0 && x < n - 1 && y > 0) || y > n - 3) continue;
+        const i = (y * n + x) * 4;
+        const r = px[i], g = px[i + 1], b = px[i + 2];
+        total++;
+        if (Math.min(r, g, b) > 220 && Math.max(r, g, b) - Math.min(r, g, b) < 18) {
+          claros++; soma[0] += r; soma[1] += g; soma[2] += b;
+        }
+      }
+    }
+    if (claros / total > 0.8) res = `rgb(${soma.map(v => Math.round(v / claros)).join(',')})`;
+  } catch { /* imagem de outro domínio: deixa como está */ }
+  cachePackshot.set(img.src, res);
+  return res;
+}
+
+function marcarPackshots(root = document) {
+  $$(FOTOS_PRODUTO, root).forEach(img => {
+    const aplicar = () => {
+      if (!img.naturalWidth) return;
+      const fundo = ehPackshot(img);
+      img.classList.toggle('is-packshot', !!fundo);
+      img.style.backgroundColor = fundo;
+    };
+    if (img.complete) aplicar();
+    else img.addEventListener('load', aplicar, { once: true });
+  });
+}
+
 function fadeImages(root = document) {
+  marcarPackshots(root);
   $$('img', root).forEach(img => {
     if (img.complete || img.closest('.header, .footer')) return;
     img.classList.add('fade');
@@ -453,7 +505,32 @@ function initNavegacao() {
 }
 
 // ---------- Início ----------
+// ---------- Página inicial: vídeo e mapa ----------
+function initVideo() {
+  $$('.split__video video').forEach(v => {
+    // respeita quem pediu menos movimento no sistema
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+    v.muted = true;
+    v.play().catch(() => {});
+  });
+}
+
+function initMapa() {
+  const sec = $('.visit');
+  if (!sec) return;
+  const end = (sec.dataset.endereco || '').trim();
+  if (!end) { sec.hidden = true; return; }
+  const q = encodeURIComponent(end);
+  sec.hidden = false;
+  const texto = $('[data-endereco-texto]', sec);
+  if (!texto.textContent.trim()) texto.textContent = end;
+  $('[data-como-chegar]', sec).href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+  $('iframe', sec).src = `https://www.google.com/maps?q=${q}&output=embed`;
+}
+
 function iniciarPagina() {
+  initVideo();
+  initMapa();
   initNovidades();
   initCatalogo();
   initProduto();

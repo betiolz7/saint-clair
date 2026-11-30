@@ -59,8 +59,7 @@
     </div>
   </div>
   <div class="drawer__foot">
-    <!-- EDITAR: endereço -->
-    <p>Endereço da loja · Cidade — UF<br>Segunda a sábado, 10h às 19h</p>
+    <p>Av. Dep. Sérgio Cardoso de Almeida, 1745<br>Pq. Olhos D’Água · Ribeirão Preto — SP<br>Segunda a sábado, 10h às 19h</p>
     <nav aria-label="Contato">
       <a href="#" data-whats>WhatsApp</a>
       <a href="https://www.instagram.com/saintclairbr/" target="_blank" rel="noopener">Instagram</a>
@@ -166,8 +165,9 @@
 
   <!-- Sobre (resumo) -->
   <section class="split">
-    <div class="split__img">
-      <img src="img/brand/identidade.jpg" alt="Identidade Saint Clair: caixa, sacola, envelope com lacre e etiquetas" loading="lazy" width="1376" height="768" style="object-position: 70% center">
+    <div class="split__img split__video">
+      <!-- EDITAR: troque video/loja.mp4 (e a capa video/loja.jpg) por um vídeo da loja. Curto, sem som, até ~5 MB -->
+      <video src="video/loja.mp4" poster="video/loja.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Araras com camisas, gravatas e casacos"></video>
     </div>
     <div class="split__text">
       <p class="kicker">A Saint Clair</p>
@@ -176,6 +176,27 @@
       <p>Peças de estética clássica, inspiradas na Europa — o tipo de roupa que atravessa estações e continua certa.</p>
       <p>Sem excesso, sem pressa. Só o que vale a pena ter.</p>
       <a href="sobre.html" class="link">Conheça a loja</a>
+    </div>
+  </section>
+
+  <!-- Visite a loja (mapa)
+       EDITAR: preencha data-endereco com o endereço completo da loja, ex.:
+       data-endereco="Rua Exemplo, 123 - Centro, Ribeirão Preto - SP"
+       Enquanto estiver vazio, esta seção fica escondida. -->
+  <section class="visit" data-endereco="Avenida Deputado Sérgio Cardoso de Almeida, 1745, Ribeirão Preto - SP, 14029-198" hidden>
+    <div class="visit__text">
+      <p class="kicker">Visite a loja</p>
+      <h2 class="title">Venha nos conhecer.</h2>
+      <p class="visit__addr" data-endereco-texto>Av. Dep. Sérgio Cardoso de Almeida, 1745<br>Pq. Olhos D’Água · Ribeirão Preto — SP<br>CEP 14029-198</p>
+      <!-- EDITAR: horário -->
+      <p class="visit__hours">Segunda a sábado, 10h às 19h</p>
+      <div class="visit__links">
+        <a href="#" class="btn" data-como-chegar target="_blank" rel="noopener">Como chegar</a>
+        <a href="#" class="link" data-whats>Agendar uma visita</a>
+      </div>
+    </div>
+    <div class="visit__map">
+      <iframe title="Mapa da loja Saint Clair" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
   </section>
 
@@ -206,8 +227,8 @@
   <section class="store" id="loja">
     <img class="store__mark" src="img/brand/monograma-navy.png" alt="" width="420" height="335">
     <p class="store__text">Peças importadas, escolhidas uma a uma.<br>Venha nos visitar ou fale com a gente.</p>
-    <!-- EDITAR: endereço e horário -->
-    <p class="store__info">Endereço da loja · Cidade — UF<br>Segunda a sábado, 10h às 19h</p>
+    <!-- EDITAR: horário -->
+    <p class="store__info">Av. Dep. Sérgio Cardoso de Almeida, 1745<br>Pq. Olhos D’Água · Ribeirão Preto — SP<br>Segunda a sábado, 10h às 19h</p>
     <div class="store__actions">
       <a href="#" class="btn" data-whats>Falar no WhatsApp</a>
       <a href="https://www.instagram.com/saintclairbr/" class="btn btn--line" target="_blank" rel="noopener">Instagram</a>

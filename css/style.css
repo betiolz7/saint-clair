@@ -10,6 +10,10 @@
   --bg: #fff;
   --soft: #f4f2ee;
   --ivory: #f7f5f0;
+  /* Fotos de produto: moldura padrão (fundo branco, peça inteira e centralizada) */
+  --photo-bg: #fff;
+  --photo-ratio: 4 / 5;
+  --photo-pad: 6%;
   --gutter: clamp(16px, 3vw, 40px);
   --header-h: 68px;
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -303,8 +307,12 @@ body.menu-open.has-hero .header:not(.is-solid) .logo-light { display: none; }
 .shop__links { display: flex; gap: 28px; flex-wrap: wrap; }
 .shop__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 16px; }
 .product { display: block; }
-.product__img { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--soft); margin-bottom: 14px; }
-.product__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+.product__img { position: relative; aspect-ratio: var(--photo-ratio); overflow: hidden; background: var(--photo-bg); margin-bottom: 14px; }
+.product__img img { width: 100%; height: 100%; object-fit: cover; background: var(--photo-bg); transition: transform 1.2s ease; }
+/* Foto em fundo branco (detectada em js/main.js): peça inteira, centralizada, com respiro */
+.product__img img.is-packshot,
+.gallery__slide img.is-packshot { padding: var(--photo-pad); object-fit: contain; object-position: center !important; }
+.thumb img.is-packshot { padding: 4px; object-fit: contain; object-position: center !important; }
 .product:hover img { transform: scale(1.03); }
 .product__brand { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 2px; }
 .product__name { font-size: 13px; color: var(--muted); }
@@ -316,12 +324,13 @@ body.menu-open.has-hero .header:not(.is-solid) .logo-light { display: none; }
 }
 .is-soldout .product__img img { opacity: .55; }
 /* segunda foto aparece ao passar o mouse */
-.product__img .product__alt {
+.product__img .product__alt,
+.product__img .product__alt.fade.is-loaded {
   position: absolute; inset: 0;
   opacity: 0; transition: opacity .5s ease, transform 1.2s ease;
 }
 @media (hover: hover) {
-  .product.has-alt:hover .product__alt { opacity: 1; }
+  .product.has-alt:hover .product__alt.product__alt { opacity: 1; }
 }
 .product__colors { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 11px; color: var(--muted); }
 .product__colors span:last-child { margin-left: 4px; }
@@ -365,6 +374,8 @@ body.menu-open.has-hero .header:not(.is-solid) .logo-light { display: none; }
   background: var(--ivory);
 }
 .split--reverse .split__img { order: 2; }
+/* respiro entre a foto grande e o bloco de vídeo/foto logo abaixo */
+.banner + .split { margin-top: clamp(56px, 8vw, 120px); }
 .split__img { aspect-ratio: 4 / 5; overflow: hidden; }
 .split__img img { width: 100%; height: 100%; object-fit: cover; }
 .split__text { padding: 64px clamp(24px, 7vw, 120px); max-width: 680px; }
@@ -373,6 +384,23 @@ body.menu-open.has-hero .header:not(.is-solid) .logo-light { display: none; }
 .split__text p + p { margin-top: 14px; }
 .split__text .link, .split__text .btn { margin-top: 28px; }
 .split__text p:not(.kicker) { color: #3c3c3c; font-size: 15px; }
+.split__video { background: var(--navy); }
+.split__video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Visite a loja (mapa) */
+.visit {
+  display: grid; grid-template-columns: 1fr 1.3fr; align-items: stretch;
+  border-top: 1px solid var(--line);
+}
+.visit[hidden] { display: none; }
+.visit__text { padding: 88px clamp(24px, 7vw, 120px); align-self: center; }
+.visit__text .kicker { color: var(--muted); margin-bottom: 14px; }
+.visit__text h2 { margin-bottom: 24px; }
+.visit__addr { font-size: 16px; line-height: 1.6; }
+.visit__hours { margin-top: 16px; color: var(--muted); font-size: 14px; }
+.visit__links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 32px; }
+.visit__map { min-height: 460px; background: var(--soft); }
+.visit__map iframe { display: block; width: 100%; height: 100%; min-height: 460px; border: 0; filter: grayscale(.4); }
 
 /* Como comprar */
 .steps { padding: 88px var(--gutter); border-top: 1px solid var(--line); }
@@ -501,10 +529,10 @@ body.menu-open.has-hero .header:not(.is-solid) .logo-light { display: none; }
 .gallery { position: relative; min-width: 0; }
 .gallery__track {
   display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
-  scrollbar-width: none; background: var(--soft);
+  scrollbar-width: none; background: var(--photo-bg);
 }
 .gallery__track::-webkit-scrollbar { display: none; }
-.gallery__slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 3 / 4; }
+.gallery__slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: var(--photo-ratio); }
 .gallery__slide img { width: 100%; height: 100%; object-fit: cover; }
 .gallery__count {
   position: absolute; top: 12px; right: 12px;
@@ -514,8 +542,8 @@ body.menu-open.has-hero .header:not(.is-solid) .logo-light { display: none; }
 .gallery__thumbs { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
 .gallery__thumbs::-webkit-scrollbar { display: none; }
 .thumb {
-  flex: 0 0 72px; aspect-ratio: 3 / 4; padding: 0; cursor: pointer;
-  background: var(--soft); border: 1px solid transparent; opacity: .55;
+  flex: 0 0 72px; aspect-ratio: var(--photo-ratio); padding: 0; cursor: pointer;
+  background: var(--photo-bg); border: 1px solid var(--line); opacity: .55;
   transition: opacity .2s, border-color .2s;
 }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
@@ -667,6 +695,10 @@ body.menu-open.has-hero .header:not(.is-solid) .logo-light { display: none; }
   .split, .split--reverse { grid-template-columns: 1fr; }
   .split--reverse .split__img { order: 0; }
   .split__text { padding: 48px var(--gutter) 56px; }
+  .split__video { aspect-ratio: 16 / 10; }
+  .visit { grid-template-columns: 1fr; }
+  .visit__text { padding: 56px var(--gutter) 40px; }
+  .visit__map, .visit__map iframe { min-height: 340px; }
 
   .steps, .values, .faq { padding: 64px var(--gutter); }
   .steps__list, .values__grid { grid-template-columns: 1fr; gap: 40px; }
