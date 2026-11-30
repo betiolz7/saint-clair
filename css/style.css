@@ -599,7 +599,7 @@ body.menu-open.has-hero .header:not(.is-solid) .logo-light { display: none; }
   transition: transform .3s, background .3s, opacity .3s;
 }
 .float-whats:hover { transform: translateY(-2px); background: var(--navy-dark); }
-.float-whats svg { width: 24px; height: 24px; }
+.float-whats svg { width: 26px; height: 26px; }
 
 /* Rodapé */
 .footer {
