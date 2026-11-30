@@ -1,4 +1,4 @@
-// EDITAR: número do WhatsApp da loja (DDI + DDD + número, só dígitos)
+// Número do WhatsApp da loja (DDI + DDD + número, só dígitos) — (16) 99751-6125
 const WHATSAPP = '5516997516125';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -66,7 +66,16 @@ function initMenu() {
   $('#menu')?.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
   addEventListener('sc:navegou', () => set(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
-  matchMedia('(min-width: 801px)').addEventListener('change', () => set(false));
+}
+
+// ---------- Cabeçalho: transparente sobre a foto, sólido ao rolar ----------
+function initHeader() {
+  const header = $('.header');
+  if (!header) return;
+  const atualiza = () => header.classList.toggle('is-solid', scrollY > 40);
+  addEventListener('scroll', atualiza, { passive: true });
+  addEventListener('sc:navegou', atualiza);
+  atualiza();
 }
 
 // ---------- Cards de produto ----------
@@ -118,8 +127,11 @@ function initCatalogo() {
     ordem: params.get('ordem') || '',
   };
 
-  const categorias = [...CATEGORIAS, ...PRODUTOS.map(p => p.categoria)]
-    .filter((c, i, arr) => arr.indexOf(c) === i && PRODUTOS.some(p => p.categoria === c));
+  const todasCategorias = [...CATEGORIAS, ...PRODUTOS.map(p => p.categoria)]
+    .filter((c, i, arr) => arr.indexOf(c) === i);
+  // nos botões: categorias com peças + a que veio no link (mesmo vazia)
+  const categorias = todasCategorias.filter(c =>
+    PRODUTOS.some(p => p.categoria === c) || slug(c) === state.categoria);
   const marcas = [...new Set(PRODUTOS.map(p => p.marca))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   const cores = [...new Map(PRODUTOS.flatMap(coresDe).filter(c => c.nome)
     .map(c => [slug(c.nome), c])).values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
@@ -269,11 +281,6 @@ function initProduto() {
             <p>${esc(p.descricao)}</p>
           </details>
           <details>
-            <summary>Originalidade</summary>
-            <!-- EDITAR: ajuste se necessário -->
-            <p>Todas as peças são importadas e originais, escolhidas uma a uma pela Saint Clair.</p>
-          </details>
-          <details>
             <summary>Envio e retirada</summary>
             <!-- EDITAR: política de envio -->
             <p>Retire na loja ou receba em casa. Prazo e frete são combinados pelo WhatsApp.</p>
@@ -403,8 +410,11 @@ async function navegar(href, { push = true, y = 0 } = {}) {
     const desc = doc.querySelector('meta[name="description"]');
     if (desc) $('meta[name="description"]')?.setAttribute('content', desc.content);
     $('main').replaceWith(document.adoptNode(novoMain));
-    const novoMenu = doc.querySelector('#menu');
-    if (novoMenu && $('#menu')) $('#menu').innerHTML = novoMenu.innerHTML;
+    ['.header__nav', '#menu'].forEach(sel => {
+      const novo = doc.querySelector(sel);
+      if (novo && $(sel)) $(sel).innerHTML = novo.innerHTML;
+    });
+    document.body.classList.toggle('has-hero', doc.body.classList.contains('has-hero'));
 
     iniciarPagina();
     dispatchEvent(new Event('sc:navegou'));
@@ -452,6 +462,7 @@ function iniciarPagina() {
 }
 
 initMenu();
+initHeader();
 initNavegacao();
 iniciarPagina();
 

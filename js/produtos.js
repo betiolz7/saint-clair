@@ -128,7 +128,7 @@ const PRODUTOS = [
     nome: 'Trench coat',
     categoria: 'Casacos',
     colecao: '',
-    descricao: 'O trench coat que definiu a Burberry: gabardine de algodão, abotoamento duplo e forro no xadrez Check da casa.',
+    descricao: 'Trench coat clássico com abotoamento duplo e forro xadrez.',
     tamanhos: ['P', 'M', 'G', 'GG'],
     preco: null,
     novo: true,
@@ -190,7 +190,7 @@ const PRODUTOS = [
     nome: 'May',
     categoria: 'Calçados',
     colecao: 'italia',
-    descricao: 'Tênis em couro branco com estrela em camurça, fechamento em velcro e contraforte em couro navy. Feito na Itália.',
+    descricao: 'Tênis em couro branco com estrela em camurça, fechamento em velcro e contraforte em couro navy.',
     tamanhos: ['37', '38', '39', '40', '41', '42', '43', '44'],
     preco: null,
     novo: true,
@@ -217,7 +217,7 @@ const PRODUTOS = [
     nome: 'Superstar',
     categoria: 'Calçados',
     colecao: 'italia',
-    descricao: 'O Superstar, ícone da Golden Goose, com acabamento envelhecido feito à mão, estrela em couro e cadarço contrastante.',
+    descricao: 'Tênis com acabamento envelhecido, estrela em couro e cadarço contrastante.',
     tamanhos: ['37', '38', '39', '40', '41', '42', '43', '44'],
     preco: null,
     novo: true,
@@ -289,7 +289,9 @@ const PRODUTOS = [
 ];
 
 // Ordem em que as categorias aparecem nos filtros
-const CATEGORIAS = ['Camisetas', 'Polos', 'Camisas', 'Malhas', 'Casacos', 'Calçados', 'Acessórios'];
+// (categorias sem peças só aparecem nos filtros quando alguém chega por um link,
+//  ex.: a faixa de ícones da página inicial)
+const CATEGORIAS = ['Camisetas', 'Polos', 'Camisas', 'Malhas', 'Casacos', 'Calças', 'Calçados', 'Óculos', 'Bonés', 'Acessórios'];
 
 const COLECOES = {
   italia: 'Itália',

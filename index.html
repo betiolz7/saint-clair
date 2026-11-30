@@ -15,25 +15,58 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-
-<div class="bar">Peças importadas · Atendimento pelo WhatsApp</div>
+<body class="has-hero">
 
 <header class="header" id="header">
-  <button class="header__menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-  <nav class="header__left" id="menu" aria-label="Principal">
+  <a href="index.html" class="header__logo" aria-label="Saint Clair — início">
+    <img class="logo-dark" src="img/brand/wordmark-navy.png" alt="Saint Clair" width="666" height="80">
+    <img class="logo-light" src="img/brand/wordmark-ivory.png" alt="" width="666" height="80">
+  </a>
+  <nav class="header__nav" aria-label="Principal">
     <a href="produtos.html">Produtos</a>
-    <a href="#colecoes">Coleções</a>
+    <a href="index.html#colecoes">Coleções</a>
     <a href="sobre.html">Sobre</a>
     <a href="atendimento.html">Atendimento</a>
   </nav>
-  <a href="index.html" class="header__logo" aria-label="Saint Clair — início">
-    <img src="img/brand/wordmark-navy.png" alt="Saint Clair" width="666" height="80">
-  </a>
-  <nav class="header__right" aria-label="Contato">
-    <a href="#" data-whats>WhatsApp</a>
-  </nav>
+  <div class="header__right">
+    <a href="#" class="icon-link" data-whats aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+    <a href="https://www.instagram.com/saintclairbr/" class="icon-link" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg></a>
+    <button class="header__menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
 </header>
+
+<div class="drawer" id="menu" aria-label="Menu">
+  <div class="drawer__grid">
+    <nav class="drawer__main" aria-label="Menu principal">
+      <a href="produtos.html">Produtos</a>
+      <a href="index.html#colecoes">Coleções</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="atendimento.html">Atendimento</a>
+    </nav>
+    <div>
+      <p class="drawer__label">Categorias</p>
+      <nav class="drawer__cats" aria-label="Categorias">
+        <a href="produtos.html?categoria=camisetas">Camisetas</a>
+        <a href="produtos.html?categoria=camisas">Camisas</a>
+        <a href="produtos.html?categoria=malhas">Malhas</a>
+        <a href="produtos.html?categoria=casacos">Casacos</a>
+        <a href="produtos.html?categoria=calcas">Calças</a>
+        <a href="produtos.html?categoria=calcados">Calçados</a>
+        <a href="produtos.html?categoria=oculos">Óculos</a>
+        <a href="produtos.html?categoria=bones">Bonés</a>
+        <a href="produtos.html?categoria=acessorios">Acessórios</a>
+      </nav>
+    </div>
+  </div>
+  <div class="drawer__foot">
+    <!-- EDITAR: endereço -->
+    <p>Endereço da loja · Cidade — UF<br>Segunda a sábado, 10h às 19h</p>
+    <nav aria-label="Contato">
+      <a href="#" data-whats>WhatsApp</a>
+      <a href="https://www.instagram.com/saintclairbr/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</div>
 
 <main>
 
@@ -48,14 +81,17 @@
     </div>
   </section>
 
-  <!-- Marcas -->
-  <nav class="brands" aria-label="Marcas">
-    <a href="produtos.html?marca=moncler">Moncler</a>
-    <a href="produtos.html?marca=ralph-lauren">Ralph Lauren</a>
-    <a href="produtos.html?marca=burberry">Burberry</a>
-    <a href="produtos.html?marca=golden-goose">Golden Goose</a>
-    <a href="produtos.html?marca=birkenstock">Birkenstock</a>
-    <span>Diesel</span>
+  <!-- Categorias (ícones: Phosphor Icons, licença MIT) -->
+  <nav class="cat-strip" aria-label="Categorias">
+    <a href="produtos.html?categoria=camisetas"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M246.64,63,194.87,34.74A5.93,5.93,0,0,0,192,34H160a6,6,0,0,0-6,6,26,26,0,0,1-52,0,6,6,0,0,0-6-6H64a5.93,5.93,0,0,0-2.88.74L9.36,63A13.77,13.77,0,0,0,3.58,81.55l19.28,36.81A14.38,14.38,0,0,0,35.67,126H58v82a14,14,0,0,0,14,14H184a14,14,0,0,0,14-14V126h22.34a14.38,14.38,0,0,0,12.81-7.64l19.28-36.81A13.77,13.77,0,0,0,246.64,63Zm-211,51a2.42,2.42,0,0,1-2.18-1.21L14.21,76a1.82,1.82,0,0,1,.9-2.47L58,50.11V114ZM186,208a2,2,0,0,1-2,2H72a2,2,0,0,1-2-2V46H90.48a38,38,0,0,0,75,0H186Zm55.8-132-19.28,36.8a2.42,2.42,0,0,1-2.18,1.21H198V50.11l42.9,23.4A1.83,1.83,0,0,1,241.79,76Z"/></svg><span>Camisetas</span></a>
+    <a href="produtos.html?categoria=camisas"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,42H178.48L164.25,27.76A6,6,0,0,0,160,26H96a6,6,0,0,0-4.25,1.76L77.52,42H56A14,14,0,0,0,42,56V208a14,14,0,0,0,14,14H200a14,14,0,0,0,14-14V56A14,14,0,0,0,200,42ZM128,69.18,107.21,38h41.58Zm32.93-27.76L170,50.49V104a2,2,0,0,1-3.25,1.56L135.93,78.92ZM86,50.49l9.07-9.07,25,37.5L89.25,105.54A2,2,0,0,1,86,104ZM54,208V56a2,2,0,0,1,2-2H74v50a13.87,13.87,0,0,0,8.06,12.68A14.11,14.11,0,0,0,88,118,13.87,13.87,0,0,0,97,114.74l.08-.07,25-21.56V210H56A2,2,0,0,1,54,208Zm148,0a2,2,0,0,1-2,2H134V93.11l25,21.56.08.07A13.87,13.87,0,0,0,168,118a14.08,14.08,0,0,0,6-1.35A13.87,13.87,0,0,0,182,104V54h18a2,2,0,0,1,2,2Z"/></svg><span>Camisas</span></a>
+    <a href="produtos.html?categoria=malhas"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M235.65,121.64,181.38,40.23A14,14,0,0,0,169.73,34H86.27a14,14,0,0,0-11.65,6.23L20.35,121.64a14,14,0,0,0-1.86,11.45l21.44,78.59A14,14,0,0,0,53.43,222H80a14,14,0,0,0,14-14V190h68v18a14,14,0,0,0,14,14h26.57a14,14,0,0,0,13.5-10.32l21.44-78.59A14,14,0,0,0,235.65,121.64ZM80,178a2,2,0,0,1-2-2V65.49L106,82v54a6,6,0,0,0,12,0V89.07l7,4.1a6,6,0,0,0,6.1,0l6.95-4.1V128a6,6,0,0,0,12,0V82l28-16.51V176a2,2,0,0,1-2,2ZM86.27,46h83.46a2,2,0,0,1,1.66.89l4.1,6.15L128,81,80.51,53l4.1-6.15A2,2,0,0,1,86.27,46ZM82,208a2,2,0,0,1-2,2H53.43a2,2,0,0,1-1.92-1.47l-21.44-78.6a2,2,0,0,1,.27-1.63L66,74.8V176a14,14,0,0,0,14,14h2Zm143.93-78.07-21.44,78.6a2,2,0,0,1-1.92,1.47H176a2,2,0,0,1-2-2V190h2a14,14,0,0,0,14-14V74.8l35.66,53.5A2,2,0,0,1,225.93,129.93Z"/></svg><span>Malhas</span></a>
+    <a href="produtos.html?categoria=casacos"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240.37,172.8,138,96l25.59-19.2A6,6,0,0,0,166,72a38,38,0,1,0-76,0,6,6,0,0,0,12,0,26,26,0,0,1,51.82-2.88l-29.32,22-.21.16L15.63,172.8A14,14,0,0,0,24,198H232a14,14,0,0,0,8.39-25.2Zm-6.5,11.83A1.85,1.85,0,0,1,232,186H24a2,2,0,0,1-1.19-3.6L128,103.5l105.17,78.9A1.85,1.85,0,0,1,233.87,184.63Z"/></svg><span>Casacos</span></a>
+    <a href="produtos.html?categoria=calcas"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.89,214.26l-22-176A14,14,0,0,0,186,26H70A14,14,0,0,0,56.11,38.26l-22,176A14,14,0,0,0,48,230H88.69a14,14,0,0,0,13.57-10.56L128,120l25.73,99.44A14,14,0,0,0,167.31,230H208a14,14,0,0,0,13.89-15.74ZM195.22,97.66A34.07,34.07,0,0,1,166.54,70h25.23ZM70,38H186a2,2,0,0,1,2,1.75L190.27,58H65.73L68,39.75A2,2,0,0,1,70,38ZM64.23,70H89.46A34.07,34.07,0,0,1,60.78,97.66Zm26.4,146.49A2,2,0,0,1,88.69,218H48a2,2,0,0,1-2-2.25L59.25,109.87A46.07,46.07,0,0,0,101.6,70H122V95.24Zm118.87.83a2,2,0,0,1-1.5.68H167.31a2,2,0,0,1-1.95-1.56L134,95.24V70h20.4a46.07,46.07,0,0,0,42.35,39.87L210,215.75A2,2,0,0,1,209.5,217.32Z"/></svg><span>Calças</span></a>
+    <a href="produtos.html?categoria=calcados"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M228,131l-60.73-20.24a26,26,0,0,1-15.51-14L128.51,42.31a14,14,0,0,0-17.57-7.47L35.22,62.37A14.05,14.05,0,0,0,26,75.53V192a14,14,0,0,0,14,14H240a14,14,0,0,0,14-14V167.06A38,38,0,0,0,228,131ZM39.32,73.65,115,46.12a1.81,1.81,0,0,1,.68-.12,2,2,0,0,1,1.79,1.11l8,18.68L102,74.36A6,6,0,0,0,104,86a5.92,5.92,0,0,0,2-.37l24.18-8.79,6.31,14.76L118,98.36A6,6,0,0,0,120,110a6.15,6.15,0,0,0,2-.36l19.26-7a38,38,0,0,0,10.57,13.21L134,122.36A6,6,0,0,0,136,134a6.15,6.15,0,0,0,2.05-.36l28.64-10.42,57.53,19.18A25.94,25.94,0,0,1,241.49,162H38V75.53A2,2,0,0,1,39.32,73.65ZM240,194H40a2,2,0,0,1-2-2V174H242v18A2,2,0,0,1,240,194Z"/></svg><span>Calçados</span></a>
+    <a href="produtos.html?categoria=oculos"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,42a6,6,0,0,0,0,12,18,18,0,0,1,18,18v58H38V72A18,18,0,0,1,56,54a6,6,0,0,0,0-12A30,30,0,0,0,26,72v92a42,42,0,0,0,84,0V142h36v22a42,42,0,0,0,84,0V72A30,30,0,0,0,200,42ZM38,164V142.48L84.53,189A30,30,0,0,1,38,164Zm60,0a29.83,29.83,0,0,1-5,16.53L54.48,142H98Zm60,0V142.48L204.53,189A30,30,0,0,1,158,164Zm55,16.53L174.48,142H218v22A29.83,29.83,0,0,1,213,180.53Z"/></svg><span>Óculos</span></a>
+    <a href="produtos.html?categoria=bones"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,26A102.12,102.12,0,0,0,26,128v56a22,22,0,0,0,35,17.74c12.38-9,34.06-19.74,67-19.74s54.61,10.73,67,19.73A22,22,0,0,0,230,184V128A102.12,102.12,0,0,0,128,26Zm90,102v12.5a164.29,164.29,0,0,0-44.8-20.3A165.07,165.07,0,0,0,141.69,39,90.15,90.15,0,0,1,218,128Zm-57.21-10.78a168.56,168.56,0,0,0-65.58,0c5-38.38,24.16-65.59,32.79-76.14C136.63,51.65,155.8,78.85,160.79,117.23ZM114.31,39A165.07,165.07,0,0,0,82.8,120.21,164.29,164.29,0,0,0,38,140.51V128A90.15,90.15,0,0,1,114.31,39Zm98.26,153.85A9.94,9.94,0,0,1,202,192c-13.82-10-37.88-22-74-22s-60.22,12-74,22a9.92,9.92,0,0,1-10.53.85A9.79,9.79,0,0,1,38,184V155a154,154,0,0,1,180,0v29A9.79,9.79,0,0,1,212.57,192.89Z"/></svg><span>Bonés</span></a>
+    <a href="produtos.html?categoria=acessorios"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M248,162H190V94h58a6,6,0,0,0,0-12H188.63A14,14,0,0,0,176,74H112a14,14,0,0,0-12.63,8H62V80a6,6,0,0,0-12,0v2H8A6,6,0,0,0,8,94H50v68H8a6,6,0,0,0,0,12H50v2a6,6,0,0,0,12,0v-2H99.37A14,14,0,0,0,112,182h64a14,14,0,0,0,12.63-8H248a6,6,0,0,0,0-12ZM62,94H98v68H62Zm114,76H112a2,2,0,0,1-2-2V88a2,2,0,0,1,2-2h64a2,2,0,0,1,2,2v34H144a6,6,0,0,0,0,12h34v34A2,2,0,0,1,176,170Z"/></svg><span>Acessórios</span></a>
   </nav>
 
   <!-- Coleções -->
@@ -137,7 +173,7 @@
       <p class="kicker">A Saint Clair</p>
       <h2 class="title">Escolhidas uma a uma.</h2>
       <!-- EDITAR: texto sobre a loja -->
-      <p>Trazemos da Europa peças das marcas que admiramos — o tipo de roupa que atravessa estações e continua certa.</p>
+      <p>Peças de estética clássica, inspiradas na Europa — o tipo de roupa que atravessa estações e continua certa.</p>
       <p>Sem excesso, sem pressa. Só o que vale a pena ter.</p>
       <a href="sobre.html" class="link">Conheça a loja</a>
     </div>
@@ -174,7 +210,7 @@
     <p class="store__info">Endereço da loja · Cidade — UF<br>Segunda a sábado, 10h às 19h</p>
     <div class="store__actions">
       <a href="#" class="btn" data-whats>Falar no WhatsApp</a>
-      <a href="https://instagram.com/" class="btn btn--line" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.instagram.com/saintclairbr/" class="btn btn--line" target="_blank" rel="noopener">Instagram</a>
     </div>
   </section>
 
@@ -187,7 +223,7 @@
     <a href="produtos.html">Produtos</a>
     <a href="sobre.html">Sobre</a>
     <a href="atendimento.html">Atendimento</a>
-    <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.instagram.com/saintclairbr/" target="_blank" rel="noopener">Instagram</a>
   </nav>
   <p>© <span id="year">2026</span> Saint Clair</p>
 </footer>

@@ -30,3 +30,8 @@ Estas fotos são provisórias: o ideal é substituí-las por fotos das peças re
 | birkenstock-arizona-marrom-2.jpg | pexels.com/photo/2961991 | Pexels |
 | birkenstock-arizona-branco-1.jpg | pexels.com/photo/13719282 | Pexels |
 | birkenstock-boston-preto-1.jpg | pexels.com/photo/21908845 | Pexels |
+
+## Ícones
+
+- Categorias da página inicial: [Phosphor Icons](https://phosphoricons.com) (peso *light*), licença MIT — © Phosphor Icons.
+- WhatsApp, Instagram e Spotify no cabeçalho: [Simple Icons](https://simpleicons.org), CC0.
